@@ -1,0 +1,557 @@
+/*
+  Este archivo CSS controla el diseño visual de la hoja de vida.
+  Aquí definimos colores, tamaños, disposición y responsive design.
+*/
+
+/*
+  Variables globales: guardan colores reutilizables para mantener
+  la apariencia uniforme en todo el documento.
+*/
+:root {
+  --paper: #efefee;
+  --paper-soft: #f4f4f3;
+  --dark: #0e2d3c;
+  --dark-2: #0c2a35;
+  --text: #1f1f1f;
+  --muted: #5d5d5d;
+  --line: rgba(17, 17, 17, 0.65);
+  --light-line: rgba(255, 255, 255, 0.28);
+  --dot: #d8d8d8;
+  --active-dot: #dfe8ee;
+  --soft-dot: #5d7e8a;
+}
+
+/*
+  Reset básico: elimina el margen y padding por defecto
+  de todos los elementos para controlar mejor el diseño.
+*/
+* {
+  box-sizing: border-box;
+}
+
+/*
+  html y body: cambian el fondo general y la fuente principal.
+  font-family usa Montserrat cargada desde Google Fonts.
+*/
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+  background: #d9d9d9;
+  color: var(--text);
+}
+
+/*
+  body: centra el contenido en la pantalla y le da margen.
+  display: flex; justify-content: center; alinea el contenedor central.
+*/
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+/*
+  Contenedor del CV: define el ancho total y la altura mínima del documento.
+*/
+.cv-container {
+  width: 1040px;
+  min-height: 1180px;
+}
+
+/*
+  .cv es la caja principal del CV.
+  display: flex; pone dos columnas: izquierda y derecha.
+*/
+.cv {
+  display: flex;
+  width: 100%;
+  min-height: 1180px;
+  background: var(--paper);
+  box-shadow: 0 12px 35px rgba(12, 22, 28, 0.18);
+}
+
+/*
+  Panel izquierdo: color claro para el contenido principal.
+*/
+.left-panel {
+  width: 62%;
+  background: #f3f2f2;
+  padding: 34px 38px 20px 48px;
+}
+
+/*
+  Panel derecho: fondo oscuro con texto claro para la información lateral.
+  linear-gradient crea un degradado de color.
+*/
+.right-panel {
+  width: 38%;
+  background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+  color: #edf3f5;
+  padding: 32px 28px 18px 26px;
+}
+
+/*
+  Encabezado: separa el nombre y la descripción del resto de contenido.
+*/
+.main-header {
+  margin-bottom: 16px;
+}
+
+/*
+  .name define el estilo del nombre principal.
+  letter-spacing agrega separación entre letras.
+*/
+.name {
+  margin: 0;
+  font-size: 2.1rem;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  color: #0f0f0f;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+/*
+  .job-title cambia el estilo del cargo o rol.
+*/
+.job-title {
+  margin: 10px 0 18px;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #2a2a2a;
+}
+
+/*
+  .placeholder-lines organiza líneas de texto descriptivo en columna.
+*/
+.placeholder-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2b2b2b;
+  letter-spacing: 0.03em;
+  max-width: 540px;
+}
+
+/*
+  span dentro de placeholder-lines se comporta como bloque.
+  Aquí permitimos que el texto se adapte mejor y no se corte.
+*/
+.placeholder-lines span {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: initial;
+  line-height: 1.5;
+}
+
+/*
+  Los títulos de experiencia y educación comparten estilo.
+*/
+.experience h2,
+.education h2 {
+  margin: 0 0 18px 0;
+  color: #161616;
+  font-size: 2.2rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(13, 13, 13, 0.8);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/*
+  .experience crea separación entre secciones.
+*/
+.experience {
+  margin-top: 26px;
+}
+
+/*
+  .timeline-item hace que cada experiencia tenga fecha a la izquierda
+  y contenido a la derecha.
+*/
+.timeline-item {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  column-gap: 12px;
+  padding: 18px 0 10px;
+  position: relative;
+}
+
+/*
+  .date-block es el bloque de fechas. Tiene tamaño pequeño y texto oscuro.
+*/
+.date-block {
+  color: #303030;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  font-weight: 600;
+  padding-top: 4px;
+}
+
+.date-block p {
+  margin: 0 0 2px;
+}
+
+/*
+  .content define el bloque principal del texto de la experiencia.
+  border-left crea una línea vertical a la izquierda.
+*/
+.content {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid rgba(14, 14, 14, 0.1);
+  min-height: 170px;
+}
+
+/*
+  .dot hace el punto negro que marca cada jornada o experiencia.
+*/
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #2a2a2a;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: -6px;
+}
+
+.text-block {
+  margin-left: 8px;
+}
+
+/*
+  h3 dentro de la experiencia se muestra en mayúsculas y con tamaño medio.
+*/
+.text-block h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #191919;
+}
+
+/*
+  .role define el rol o cargo dentro de la empresa o actividad.
+*/
+.role {
+  margin: 0 0 4px;
+  color: #1f1f1f;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.list-title {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #191919;
+}
+
+/*
+  .filler-lines usa flex-direction: column para mostrar varias líneas de texto.
+  overflow: hidden y text-overflow: ellipsis evita que se desborde.
+*/
+.filler-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: #2d2d2d;
+  overflow: hidden;
+  max-width: 390px;
+}
+
+.filler-lines span {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: initial;
+  line-height: 1.5;
+}
+
+/*
+  Educación: le da espacio y una línea divisoria.
+*/
+.education {
+  margin-top: 22px;
+  padding-bottom: 12px;
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 14px;
+  padding: 18px 0 10px;
+  border-top: 1px solid rgba(15, 15, 15, 0.12);
+}
+
+.edu-row:first-of-type {
+  border-top: none;
+}
+
+.edu-date {
+  color: #2c2c2c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding-top: 4px;
+}
+
+.edu-date p {
+  margin: 0 0 2px;
+}
+
+.edu-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/*
+  bola pequeña de cada item educativo
+*/
+.bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #202020;
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.edu-info h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #171717;
+}
+
+.edu-info p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #2d2d2d;
+}
+
+/*
+  Contenedor de la foto: la centra horizontalmente.
+*/
+.photo-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+/*
+  .photo usa background-image para mostrar una imagen local.
+  background-size: cover para que cubra todo el espacio.
+*/
+.photo {
+  width: 255px;
+  height: 255px;
+  background-image: url("6121_139_10.jpeg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 2px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+/*
+  Los títulos del lado derecho tienen estilo oscuro con borde inferior.
+*/
+.contact h2,
+.skills h2,
+.interests h2 {
+  margin: 0 0 18px 0;
+  font-size: 2rem;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.45);
+  color: #edf3f5;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+/*
+  .contact-item organiza cada dato de contacto en una línea horizontal.
+*/
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+  font-size: 0.92rem;
+  color: #edf3f5;
+  font-weight: 600;
+  flex-wrap: wrap;
+  word-break: break-word;
+}
+
+/*
+  .icon es el círculo donde va el símbolo del contacto.
+*/
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(240, 244, 247, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #edf3f5;
+}
+
+/*
+  .skills tiene una separación superior para que no esté pegado al contacto.
+*/
+.skills {
+  margin-top: 18px;
+}
+
+/*
+  .skill-row muestra el nombre de la habilidad y una fila de puntos.
+*/
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-size: 0.96rem;
+  color: #edf3f5;
+}
+
+.skill-row span:first-child {
+  min-width: 110px;
+}
+
+/*
+  .dots crea la fila donde aparecen los puntos de nivel de habilidad.
+*/
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/*
+  .dot.active es el punto activo, más destacado.
+*/
+.dot.active {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d7edf3;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+/*
+  .dot.muted es el punto inactivo, más tenue.
+*/
+.dot.muted {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(196, 203, 208, 0.34);
+}
+
+.skill-text-row {
+  font-size: 0.88rem;
+}
+
+/*
+  Intereses: lista sin viñetas para mantener limpieza.
+*/
+.interests {
+  margin-top: 18px;
+}
+
+.interests ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+
+.interests li {
+  position: relative;
+  padding-left: 20px;
+  margin: 12px 0;
+  font-size: 1.04rem;
+  color: #edf3f5;
+  font-weight: 500;
+}
+
+/*
+  ::before añade un punto delante de cada interés.
+*/
+.interests li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #edf3f5;
+}
+
+/*
+  Media queries: hacen la hoja adaptativa para pantallas pequeñas.
+*/
+@media (max-width: 960px) {
+  .cv {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+  }
+
+  .left-panel {
+    padding: 30px 22px 12px;
+  }
+
+  .right-panel {
+    padding: 18px 22px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 0;
+  }
+
+  .cv-container {
+    width: 100%;
+  }
+
+  .timeline-item,
+  .edu-row {
+    grid-template-columns: 1fr;
+  }
+
+  .date-block {
+    margin-bottom: 8px;
+  }
+
+  .name {
+    font-size: 1.7rem;
+  }
+}
